@@ -1,0 +1,44 @@
+# Euniprincez Digital v2026.1-MRP.pk 🛡️
+
+### Sistema de Gestión de Seguridad (SGS), Auditoría y API Bridge
+
+---
+
+## 📝 Descripción del Proyecto
+[cite_start]**Euniprincez Digital** es un ecosistema de software propietario diseñado para la gestión automatizada, auditoría fiscal y protección criptográfica de infraestructura digital[cite: 1, 37, 72]. [cite_start]El sistema integra un Panel de Control visual, un puente de comunicación de alta velocidad (API Bridge) conectado a SQL Server (SSMS), y un motor autónomo de respaldo en la nube y alertas en tiempo real[cite: 52, 64, 73, 78].
+
+## 👤 Propiedad Intelectual y Autoría
+* [cite_start]**Titular y Desarrollador:** Juan Valentín García Espinoza [cite: 11, 12]
+* [cite_start]**ID Registro Legal:** GAEJ940310HSPRSN02 [cite: 10, 88]
+* [cite_start]**ID MEX:** 2608132112 [cite: 49, 88]
+* [cite_start]**Clave de Control Vital (Licencia):** `GAESJN94031024H400` [cite: 11, 23]
+
+> ⚠️ **Aviso Legal:** Este software es propiedad intelectual privada. [cite_start]La alteración de los metadatos o el uso sin la clave de validación correspondiente constituye una violación legal a los derechos de autor[cite: 12, 13, 26].
+
+---
+
+## 🛠️ Arquitectura del Sistema y Módulos
+
+El ecosistema se divide en cuatro capas fundamentales:
+
+1. [cite_start]**SGS Panel de Control (Frontend Moderno):** Diseñado en Python (Streamlit) y maquetación web segura para la carga "Drag & Drop" de Certificados de Sello Digital (CSD del SAT) y monitoreo de transacciones[cite: 29, 52, 54].
+2. [cite_start]**API Bridge (Backend):** Desarrollado con FastAPI y `pyodbc` para conectar la interfaz con SQL Server Management Studio mediante túneles seguros y tokens de alta entropía (64 caracteres)[cite: 63, 64, 66].
+3. [cite_start]**Euniprincez-Shield (Respaldos):** Script de automatización en Bash/Python que comprime y cifra en AES-256-CBC los archivos del SAT y logs, subiéndolos a Google Cloud Storage[cite: 73, 75].
+4. [cite_start]**Módulo de Notificaciones:** Integración nativa con la API de Telegram Bot para el envío de alertas móviles ante respaldos exitosos o bloqueos de seguridad[cite: 78, 79, 80].
+
+---
+
+## 🔒 Pilares de Seguridad Integrados
+
+* [cite_start]**Ley de los Signos (Bloqueo Aritmético):** El motor valida estrictamente la precedencia y consistencia de las operaciones[cite: 11, 27]. [cite_start]Si se intenta registrar un ingreso (`FF`) con un monto negativo, el sistema activa un bloqueo crítico e interrumpe la conexión con la base de datos[cite: 61, 83].
+* [cite_start]**Validación de Entropía:** El API Bridge exige tokens de seguridad simétricos obligatorios de exactamente 64 caracteres para autorizar transacciones[cite: 66, 70].
+* [cite_start]**Aislamiento CSD:** Los archivos `.cer` y `.key` del SAT se procesan estrictamente en memoria o en el directorio seguro `/Euniprincez_Auth/` bajo permisos restrictivos (`chmod 600`)[cite: 30, 46, 50].
+
+---
+
+## 🚀 Requisitos e Instalación
+
+### Dependencias de Python
+Instala las librerías necesarias ejecutando:
+```bash
+pip install fastapi pyodbc streamlit cryptography requests python-dotenv
